@@ -13,6 +13,8 @@
     "build.android": "npm run build && cap sync android",
     "build.ios": "npm run build && cap sync ios",
     "test": "npm run preconfig && ng test",
+    "check:versions": "node scripts/check-version-consistency.js",
+    "test:versions": "node --test scripts/check-version-consistency.test.js",
     "test.ci": "npm run preconfig && ng test --no-watch --no-progress --browsers=ChromeHeadlessCI",
     "lint": "npm run preconfig && prettier --check . && stylelint \"**/*.{css,scss,sass}\" && node --max_old_space_size=8000 ./node_modules/@angular/cli/bin/ng lint",
     "e2e": "npm run preconfig && ng e2e",

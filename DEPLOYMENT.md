@@ -2,6 +2,14 @@
 
 This document provides step-by-step instructions for the development and deployment workflow for the Capture Cam app.
 
+## Release version consistency
+
+Run `npm run check:versions` to verify the release version in `package.json`, Android
+`versionName`, all iOS `MARKETING_VERSION` settings, and the latest released
+`CHANGELOG.md` heading. The test workflow runs the same check without installing
+application dependencies. Internal build numbers are intentionally excluded
+because test builds can increment those independently.
+
 ## Development Workflow Overview
 
 Due to local environment limitations (missing environment-specific configurations), the recommended development flow is:

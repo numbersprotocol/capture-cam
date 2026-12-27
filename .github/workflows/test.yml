@@ -11,6 +11,24 @@ permissions:
   contents: read
 
 jobs:
+  version-consistency:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Use Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Check release versions
+        run: npm run check:versions
+
+      - name: Test version checker
+        run: npm run test:versions
+
   lint:
     runs-on: ubuntu-latest
     timeout-minutes: 10
